@@ -108,5 +108,35 @@ describe("watlas", function() {
 
         validateMesh(atlas, mesh);
     });
+
+    it("uses input UVs when generating charts from meshes", () => {
+        atlas.addMesh({
+            vertexCount: 6,
+            vertexPositionData: new Float32Array([
+                -1, -1, 0,
+                 1, -1, 0,
+                -1,  1, 0,
+                 1, -1, 0,
+                 1,  1, 0,
+                -1,  1, 0,
+            ]),
+            vertexPositionStride: 12,
+            vertexUvData: new Float32Array([
+                 0,  0,
+                 1,  0,
+                 0,  1,
+                10, 10,
+                11, 10,
+                10, 11,
+            ]),
+            vertexUvStride: 8,
+        });
+        atlas.generate({ useInputMeshUvs: true }, {});
+
+        expect(atlas.chartCount).toBe(2);
+
+        const mesh = atlas.getMesh(0);
+        expect(mesh.chartCount).toBe(2);
+    });
   });
 });
