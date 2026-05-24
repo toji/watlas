@@ -52,7 +52,7 @@ uint32_t Atlas::addMesh(MeshDecl meshDecl) {
   std::vector<float> uvData;
   if (meshDecl.vertexUvData.has_value()) {
     uvData = vecFromJSArray<float>(meshDecl.vertexUvData.value());
-    mesh.vertexNormalData = uvData.data();
+    mesh.vertexUvData = uvData.data();
   }
 
   std::vector<uint16_t> indexData16;
