@@ -26,7 +26,7 @@ export enum ChartType {
   LSCM = 2,
   Piecewise = 3,
   Invalid = 4,
-};
+}
 
 export type Chart = {
   getFaceArray(jsArray: Uint32Array): boolean;
@@ -50,7 +50,7 @@ export declare class Mesh {
   get chartCount(): number;
   get indexCount(): number;
   get vertexCount(): number;
-};
+}
 
 export type MeshDecl = {
   vertexPositionData: Float32Array,
